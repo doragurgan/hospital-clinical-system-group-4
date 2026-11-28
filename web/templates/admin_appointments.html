@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment Management | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 96%;
+            max-width: 1650px;
+            margin: 30px auto;
+        }
+
+        .page-heading,
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-heading {
+            border-left: 5px solid #1763a6;
+        }
+
+        .page-heading h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-top: 4px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .summary-number {
+            color: #1763a6;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .information ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .section h2 {
+            color: #1763a6;
+            font-size: 21px;
+            margin: 0 0 20px;
+        }
+
+        .count {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #1763a6;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef6ff;
+        }
+
+        .date {
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .scheduled {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .attended {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .cancelled,
+        .no_show {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 220px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .success-button {
+            background: #15803d;
+            color: white;
+        }
+
+        .success-button:hover {
+            background: #166534;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .danger-button:hover {
+            background: #991b1b;
+        }
+
+        .attendance-form,
+        .cancel-form {
+            width: 100%;
+            max-width: 280px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 10px 0 6px;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #243447;
+            background: white;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+        }
+
+        details {
+            width: 100%;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #1763a6;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .cancel-details summary {
+            color: #b91c1c;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            padding: 25px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .section,
+            .page-heading {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Administrator Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h2>Appointment Management</h2>
+
+            <p>
+
+                View all hospital appointments, manage
+                patient attendance and cancel eligible
+                scheduled appointments.
+
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- APPOINTMENT SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>Total Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ (upcoming | length)
+                       + (past | length)
+                       + (cancelled | length) }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Upcoming Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ upcoming | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Past Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ past | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Cancelled Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ cancelled | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Attended Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ (upcoming + past)
+                       | selectattr(
+                           'attendance_status',
+                           'equalto',
+                           'attended'
+                       )
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>No-Show Appointments</h3>
+
+                <div class="summary-number">
+
+                    {{ (upcoming + past)
+                       | selectattr(
+                           'attendance_status',
+                           'equalto',
+                           'no_show'
+                       )
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN APPOINTMENT POLICIES -->
+
+        <div class="information">
+
+            <strong>Administrator Appointment Policies</strong>
+
+            <ul>
+
+                <li>
+
+                    Administrators can view appointments
+                    belonging to all patients and doctors.
+
+                </li>
+
+                <li>
+
+                    Administrators may cancel appointments
+                    at least 12 hours before the scheduled time.
+
+                </li>
+
+                <li>
+
+                    A cancellation reason is mandatory
+                    for administrators.
+
+                </li>
+
+                <li>
+
+                    Administrators may update attendance
+                    on the appointment date or afterwards.
+
+                </li>
+
+                <li>
+
+                    Attendance can be corrected to
+                    Attended or No Show.
+
+                </li>
+
+                <li>
+
+                    Pending attendance is automatically
+                    marked as No Show at approximately
+                    20:00 Turkey local time.
+
+                </li>
+
+                <li>
+
+                    Administrators cannot reschedule
+                    appointments on behalf of patients
+                    or doctors.
+
+                </li>
+
+                <li>
+
+                    Cancelled appointment records are preserved.
+                    Their reserved time slots remain unavailable.
+
+                </li>
+
+                <li>
+
+                    Administrators cannot create or modify
+                    clinical medical records, prescriptions
+                    or laboratory results.
+
+                </li>
+
+                <li>
+
+                    All appointment times are displayed
+                    in Turkey local time.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- APPOINTMENT SECTIONS -->
+
+        {% for title, appointments in [
+            ('Upcoming Appointments', upcoming),
+            ('Past Appointments', past),
+            ('Cancelled Appointments', cancelled)
+        ] %}
+
+            <section class="section">
+
+                <h2>
+
+                    {{ title }}
+
+                    <span class="count">
+
+                        ({{ appointments | length }})
+
+                    </span>
+
+                </h2>
+
+                {% if appointments %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Appointment ID</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Department</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Attendance</th>
+                                    <th>Reschedules</th>
+
+                                    {% if title == 'Cancelled Appointments' %}
+
+                                        <th>Cancellation Reason</th>
+                                        <th>Cancelled At</th>
+                                        <th>Cancelled By</th>
+
+                                    {% else %}
+
+                                        <th>Actions</th>
+
+                                    {% endif %}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for appointment in appointments %}
+
+                                    <tr>
+
+
+                                        <!-- APPOINTMENT INFORMATION -->
+
+                                        <td>
+
+                                            #{{ appointment.appointment_id }}
+
+                                        </td>
+
+                                        <td>
+
+                                            <strong>
+
+                                                {{ appointment.patient_name }}
+
+                                            </strong>
+
+                                            <div class="muted">
+
+                                                Patient #{{ appointment.patient_id }}
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <strong>
+
+                                                Dr. {{ appointment.doctor_name }}
+
+                                            </strong>
+
+                                            <div class="muted">
+
+                                                Doctor #{{ appointment.doctor_id }}
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ appointment.department }}
+
+                                        </td>
+
+                                        <td class="date">
+
+                                            {{ appointment.date }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ appointment.reason or '—' }}
+
+                                        </td>
+
+
+                                        <!-- APPOINTMENT STATUS -->
+
+                                        <td>
+
+                                            <span class="badge {{ appointment.status }}">
+
+                                                {{ appointment.status | capitalize }}
+
+                                            </span>
+
+                                        </td>
+
+
+                                        <!-- ATTENDANCE STATUS -->
+
+                                        <td>
+
+                                            {% if appointment.status == 'cancelled' %}
+
+                                                <span class="muted">
+
+                                                    Not applicable
+
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge {{ appointment.attendance_status }}">
+
+                                                    {{ appointment.attendance_status
+                                                       | replace('_', ' ')
+                                                       | title }}
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <!-- RESCHEDULE COUNT -->
+
+                                        <td>
+
+                                            {{ appointment.reschedule_count }} / 2
+
+                                        </td>
+
+
+                                        <!-- CANCELLED APPOINTMENT INFORMATION -->
+
+                                        {% if title == 'Cancelled Appointments' %}
+
+                                            <td>
+
+                                                {{ appointment.cancellation_reason
+                                                   or 'No reason provided' }}
+
+                                            </td>
+
+                                            <td class="date">
+
+                                                {% if appointment.cancelled_at %}
+
+                                                    {{ appointment.cancelled_at.strftime(
+                                                        '%d.%m.%Y %H:%M'
+                                                    ) }}
+
+                                                {% else %}
+
+                                                    —
+
+                                                {% endif %}
+
+                                            </td>
+
+                                            <td>
+
+                                                {% if appointment.cancelled_by_user_id %}
+
+                                                    User #{{ appointment.cancelled_by_user_id }}
+
+                                                {% else %}
+
+                                                    —
+
+                                                {% endif %}
+
+                                            </td>
+
+
+                                        <!-- ADMIN APPOINTMENT ACTIONS -->
+
+                                        {% else %}
+
+                                            <td>
+
+                                                <div class="action-group">
+
+
+                                                    <!-- MARK ATTENDED -->
+
+                                                    {% if appointment.can_mark_attended %}
+
+                                                        <form method="POST"
+                                                              action="{{ url_for(
+                                                                  'admin_mark_attended',
+                                                                  appointment_id=appointment.appointment_id
+                                                              ) }}">
+
+                                                            <input type="hidden"
+                                                                   name="csrf_token"
+                                                                   value="{{ csrf_token }}">
+
+                                                            <input type="hidden"
+                                                                   name="attendance_status"
+                                                                   value="attended">
+
+                                                            <button type="submit"
+                                                                    class="button success-button">
+
+                                                                Mark Attended
+
+                                                            </button>
+
+                                                        </form>
+
+                                                    {% endif %}
+
+
+                                                    <!-- UPDATE ATTENDANCE -->
+
+                                                    {% if appointment.can_correct_attendance %}
+
+                                                        <details>
+
+                                                            <summary>
+
+                                                                Update Attendance
+
+                                                            </summary>
+
+                                                            <form class="attendance-form"
+                                                                  method="POST"
+                                                                  action="{{ url_for(
+                                                                      'admin_mark_attended',
+                                                                      appointment_id=appointment.appointment_id
+                                                                  ) }}">
+
+                                                                <input type="hidden"
+                                                                       name="csrf_token"
+                                                                       value="{{ csrf_token }}">
+
+                                                                <label for="attendance-{{ appointment.appointment_id }}">
+
+                                                                    Attendance Status
+
+                                                                </label>
+
+                                                                <select
+                                                                    id="attendance-{{ appointment.appointment_id }}"
+                                                                    name="attendance_status"
+                                                                    required>
+
+                                                                    <option value="attended"
+                                                                        {% if appointment.attendance_status == 'attended' %}
+                                                                            selected
+                                                                        {% endif %}>
+
+                                                                        Attended
+
+                                                                    </option>
+
+                                                                    <option value="no_show"
+                                                                        {% if appointment.attendance_status == 'no_show' %}
+                                                                            selected
+                                                                        {% endif %}>
+
+                                                                        No Show
+
+                                                                    </option>
+
+                                                                </select>
+
+                                                                <button type="submit"
+                                                                        class="button primary-button">
+
+                                                                    Save Attendance
+
+                                                                </button>
+
+                                                            </form>
+
+                                                        </details>
+
+                                                    {% endif %}
+
+
+                                                    <!-- CANCEL APPOINTMENT -->
+
+                                                    {% if appointment.can_cancel %}
+
+                                                        <details class="cancel-details">
+
+                                                            <summary>
+
+                                                                Cancel Appointment
+
+                                                            </summary>
+
+                                                            <form class="cancel-form"
+                                                                  method="POST"
+                                                                  action="{{ url_for(
+                                                                      'admin_cancel_appointment',
+                                                                      appointment_id=appointment.appointment_id
+                                                                  ) }}">
+
+                                                                <input type="hidden"
+                                                                       name="csrf_token"
+                                                                       value="{{ csrf_token }}">
+
+                                                                <div class="warning">
+
+                                                                    The appointment will
+                                                                    remain in the database
+                                                                    with Cancelled status.
+
+                                                                    Its time slot will
+                                                                    remain unavailable.
+
+                                                                </div>
+
+                                                                <label for="reason-{{ appointment.appointment_id }}">
+
+                                                                    Cancellation Reason *
+
+                                                                </label>
+
+                                                                <textarea
+                                                                    id="reason-{{ appointment.appointment_id }}"
+                                                                    name="cancellation_reason"
+                                                                    maxlength="500"
+                                                                    placeholder="Enter the reason for cancellation"
+                                                                    required></textarea>
+
+                                                                <button type="submit"
+                                                                        class="button danger-button">
+
+                                                                    Confirm Cancellation
+
+                                                                </button>
+
+                                                            </form>
+
+                                                        </details>
+
+                                                    {% endif %}
+
+
+                                                    <!-- UNAVAILABLE ACTIONS -->
+
+                                                    {% if not appointment.can_correct_attendance
+                                                          and not appointment.can_cancel %}
+
+                                                        <span class="muted">
+
+                                                            No administrative actions
+                                                            are currently available.
+
+                                                        </span>
+
+                                                    {% endif %}
+
+                                                </div>
+
+                                            </td>
+
+                                        {% endif %}
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-message">
+
+                        No appointments in this category.
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endfor %}
+
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_patients') }}">
+
+                Manage Patients
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_doctors') }}">
+
+                Manage Doctors
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_departments') }}">
+
+                Manage Departments
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

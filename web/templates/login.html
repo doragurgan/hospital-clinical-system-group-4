@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 36px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+            border-top: 5px solid #1763a6;
+        }
+
+        .hospital-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: #1763a6;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1763a6;
+            font-size: 25px;
+            line-height: 1.4;
+            text-align: center;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            background: #fafcfe;
+        }
+
+        input:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1763a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #124f85;
+        }
+
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .register-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: #1763a6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="hospital-icon" aria-hidden="true">
+            +
+        </div>
+
+        <h1>
+            Hospital Clinical<br>
+            Information System
+        </h1>
+
+        <p class="subtitle">
+            Sign in to access your hospital account.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message" role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter your username"
+                   maxlength="50"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="register-section">
+
+            New patient?
+
+            <a href="{{ url_for('register') }}">
+                Create a patient account
+            </a>
+
+        </div>
+
+        <footer class="footer">
+            CMPE 341 — Database Design & Management
+            <br>
+            Group 4 | Academic Project | 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>

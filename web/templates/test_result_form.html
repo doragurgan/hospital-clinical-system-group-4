@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratory Test Result | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 92%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 18px;
+            margin: 0 0 18px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input:not([type="checkbox"]),
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .requested,
+        .unpublished {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .in_progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .completed,
+        .published {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .publication-section {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .publication-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1763a6;
+            flex-shrink: 0;
+        }
+
+        .publication-section p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Doctor Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for(
+               'doctor_medical_record',
+               appointment_id=lab_test.appointment_id
+           ) }}">
+
+            Back to Medical Record
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>
+
+                {% if result %}
+                    Edit Laboratory Test Result
+                {% else %}
+                    Enter Laboratory Test Result
+                {% endif %}
+
+            </h2>
+
+            <p class="subtitle">
+
+                Record laboratory findings and manage
+                their visibility to the patient.
+
+            </p>
+
+
+            <!-- LABORATORY TEST DETAILS -->
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Patient
+                    </span>
+
+                    <span class="detail-value">
+                        {{ lab_test.patient_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Department
+                    </span>
+
+                    <span class="detail-value">
+                        {{ lab_test.department }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Test Name
+                    </span>
+
+                    <span class="detail-value">
+                        {{ lab_test.test_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Laboratory Test ID
+                    </span>
+
+                    <span class="detail-value">
+                        #{{ lab_test.lab_test_id }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Order Date
+                    </span>
+
+                    <span class="detail-value">
+
+                        {% if lab_test.ordered_at %}
+
+                            {{ lab_test.ordered_at.strftime(
+                                '%d.%m.%Y %H:%M'
+                            ) }}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Current Test Status
+                    </span>
+
+                    <span class="badge {{ lab_test.status }}">
+
+                        {{ lab_test.status
+                           | replace('_', ' ')
+                           | title }}
+
+                    </span>
+
+                </div>
+
+                {% if result %}
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Result ID
+                        </span>
+
+                        <span class="detail-value">
+                            #{{ result.result_id }}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Publication Status
+                        </span>
+
+                        {% if result.is_published %}
+
+                            <span class="badge published">
+                                Published
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge unpublished">
+                                Unpublished
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+
+                    <div class="flash-message" role="status">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- LABORATORY RESULT FORM -->
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'doctor_test_result',
+                      lab_test_id=lab_test.lab_test_id
+                  ) }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <h3>Laboratory Result Information</h3>
+
+
+                <!-- RESULT VALUE AND UNIT -->
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="result_value">
+
+                            Result Value
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="result_value"
+                               name="result_value"
+                               maxlength="100"
+                               value="{{ result.result_value if result and result.result_value is not none else '' }}"
+                               placeholder="Enter test result"
+                               required>
+
+                        <p class="help-text">
+
+                            Numeric or descriptive results
+                            may be entered.
+
+                        </p>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="unit">
+                            Measurement Unit
+                        </label>
+
+                        <input type="text"
+                               id="unit"
+                               name="unit"
+                               maxlength="50"
+                               value="{{ (result.unit or '') if result else '' }}"
+                               placeholder="Enter measurement unit">
+
+                    </div>
+
+                </div>
+
+
+                <!-- REFERENCE RANGE -->
+
+                <div class="form-group">
+
+                    <label for="reference_range">
+
+                        Reference Range
+
+                    </label>
+
+                    <input type="text"
+                           id="reference_range"
+                           name="reference_range"
+                           maxlength="100"
+                           value="{{ (result.reference_range or '') if result else '' }}"
+                           placeholder="Enter the applicable reference range">
+
+                    <p class="help-text">
+
+                        Enter the reference range supplied
+                        by the laboratory, when available.
+
+                    </p>
+
+                </div>
+
+
+                <!-- RESULT DATE -->
+
+                <div class="form-group">
+
+                    <label for="result_date">
+
+                        Result Date
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input type="date"
+                           id="result_date"
+                           name="result_date"
+                           min="{{ lab_test.ordered_at.strftime('%Y-%m-%d') if lab_test.ordered_at else '' }}"
+                           value="{{ result.result_date.strftime('%Y-%m-%d') if result and result.result_date else '' }}"
+                           required>
+
+                    <p class="help-text">
+
+                        The result date cannot precede the
+                        laboratory test order date or be
+                        in the future.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CLINICAL NOTES -->
+
+                <div class="form-group">
+
+                    <label for="notes">
+
+                        Clinical Notes
+
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        maxlength="10000"
+                        placeholder="Enter clinical findings and additional notes.">{{ (result.notes or '') if result else '' }}</textarea>
+
+                </div>
+
+
+                <!-- PUBLICATION SETTINGS -->
+
+                <section class="publication-section">
+
+                    <h3>Publication Settings</h3>
+
+                    <label class="publication-option"
+                           for="is_published">
+
+                        <input type="checkbox"
+                               id="is_published"
+                               name="is_published"
+                               value="true"
+                               {% if result and result.is_published %}
+                                   checked
+                               {% endif %}>
+
+                        Publish Result to Patient
+
+                    </label>
+
+                    <p>
+
+                        When selected, this result will
+                        be visible in the patient's
+                        Laboratory Results section.
+
+                    </p>
+
+                    <p>
+
+                        Leave this option unchecked to save
+                        the result without making it visible
+                        to the patient.
+
+                    </p>
+
+                    <p>
+
+                        Unchecking an existing published
+                        result and saving the form will
+                        remove it from the patient's view
+                        without deleting the database record.
+
+                    </p>
+
+                </section>
+
+
+                <!-- LABORATORY RESULT POLICIES -->
+
+                <div class="information">
+
+                    <strong>Laboratory Result Policies</strong>
+
+                    <ul>
+
+                        <li>
+
+                            Each laboratory test can have
+                            a maximum of one result record.
+
+                        </li>
+
+                        <li>
+
+                            Only the responsible doctor
+                            can create or update the result.
+
+                        </li>
+
+                        <li>
+
+                            Saving a result automatically
+                            sets the laboratory test status
+                            to Completed.
+
+                        </li>
+
+                        <li>
+
+                            Unpublished results are not
+                            visible to the patient.
+
+                        </li>
+
+                        <li>
+
+                            Existing laboratory results
+                            are preserved in the database.
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <p class="help-text">
+
+                    Fields marked with an asterisk (*)
+                    are required.
+
+                </p>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a class="button secondary-button"
+                       href="{{ url_for(
+                           'doctor_medical_record',
+                           appointment_id=lab_test.appointment_id
+                       ) }}">
+
+                        Back to Medical Record
+
+                    </a>
+
+                    <button type="submit"
+                            class="button primary-button">
+
+                        {% if result %}
+
+                            Update Test Result
+
+                        {% else %}
+
+                            Save Test Result
+
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

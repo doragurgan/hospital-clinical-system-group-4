@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Department Management | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 94%;
+            max-width: 1350px;
+            margin: 30px auto;
+        }
+
+        .page-heading,
+        .section {
+            background: white;
+            padding: 26px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-heading {
+            border-left: 5px solid #1763a6;
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-top: 4px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .summary-number {
+            color: #1763a6;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text,
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .danger-button:hover {
+            background: #991b1b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .assigned {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .unassigned {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .protected {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #1763a6;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef6ff;
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 180px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+        }
+
+        details {
+            width: 100%;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 10px;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            padding: 25px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .section,
+            .page-heading {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Administrator Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h2>Department Management</h2>
+
+            <p class="subtitle">
+
+                Create, update and manage hospital departments
+                and review their doctor assignments.
+
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- DEPARTMENT SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>Total Departments</h3>
+
+                <div class="summary-number">
+
+                    {{ departments | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Departments With Doctors</h3>
+
+                <div class="summary-number">
+
+                    {{ departments
+                       | selectattr('doctor_count')
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Departments Without Doctors</h3>
+
+                <div class="summary-number">
+
+                    {{ departments
+                       | rejectattr('doctor_count')
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Total Assigned Doctors</h3>
+
+                <div class="summary-number">
+
+                    {{ departments
+                       | sum(attribute='doctor_count') }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DEPARTMENT MANAGEMENT POLICIES -->
+
+        <div class="information">
+
+            <strong>Department Management Policies</strong>
+
+            <ul>
+
+                <li>
+
+                    Only administrators can create, update
+                    or delete hospital departments.
+
+                </li>
+
+                <li>
+
+                    Every doctor must be assigned to
+                    an existing department.
+
+                </li>
+
+                <li>
+
+                    A department cannot be deleted while
+                    any doctor is assigned to it.
+
+                </li>
+
+                <li>
+
+                    Both active and inactive doctors
+                    prevent department deletion.
+
+                </li>
+
+                <li>
+
+                    Doctors must be transferred to another
+                    department before their previous
+                    department can be deleted.
+
+                </li>
+
+                <li>
+
+                    Updating or deleting a department
+                    does not change department snapshots
+                    preserved in historical appointments.
+
+                </li>
+
+                <li>
+
+                    Deleting an eligible department
+                    permanently removes its department record.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- CREATE OR EDIT DEPARTMENT -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h3>
+
+                    {% if edit_department %}
+
+                        Edit Department #{{ edit_department.department_id }}
+
+                    {% else %}
+
+                        Create New Department
+
+                    {% endif %}
+
+                </h3>
+
+                {% if edit_department %}
+
+                    <a class="button secondary-button"
+                       href="{{ url_for('admin_departments') }}">
+
+                        Create Another Department
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('admin_departments') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <input type="hidden"
+                       name="action"
+                       value="{{ 'update' if edit_department else 'create' }}">
+
+                {% if edit_department %}
+
+                    <input type="hidden"
+                           name="department_id"
+                           value="{{ edit_department.department_id }}">
+
+                {% endif %}
+
+                <div class="form-grid">
+
+
+                    <!-- DEPARTMENT NAME -->
+
+                    <div class="form-group full-width">
+
+                        <label for="department_name">
+
+                            Department Name
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="department_name"
+                               name="department_name"
+                               maxlength="100"
+                               value="{{ edit_department.department_name if edit_department else '' }}"
+                               placeholder="Enter department name"
+                               required>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="form-group">
+
+                        <label for="location">
+
+                            Department Location
+
+                        </label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               maxlength="100"
+                               value="{{ (edit_department.location or '') if edit_department else '' }}"
+                               placeholder="Enter building or floor">
+
+                    </div>
+
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+
+                            Department Phone Number
+
+                        </label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               maxlength="20"
+                               value="{{ (edit_department.phone or '') if edit_department else '' }}"
+                               placeholder="Enter department phone">
+
+                    </div>
+
+                </div>
+
+                {% if edit_department %}
+
+                    <div class="information">
+
+                        Updating the department name or
+                        contact information will not
+                        modify the department snapshots
+                        stored in existing appointments.
+
+                    </div>
+
+                {% endif %}
+
+                <p class="help-text">
+
+                    Fields marked with an asterisk (*)
+                    are required.
+
+                </p>
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="button primary-button">
+
+                        {% if edit_department %}
+
+                            Save Department Information
+
+                        {% else %}
+
+                            Create Department
+
+                        {% endif %}
+
+                    </button>
+
+                    {% if edit_department %}
+
+                        <a class="button secondary-button"
+                           href="{{ url_for('admin_departments') }}">
+
+                            Cancel Editing
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- DEPARTMENT LIST -->
+
+        <section class="section">
+
+            <h3>
+
+                Hospital Departments
+                ({{ departments | length }})
+
+            </h3>
+
+            {% if departments %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Department ID</th>
+                                <th>Department Name</th>
+                                <th>Location</th>
+                                <th>Phone</th>
+                                <th>Assigned Doctors</th>
+                                <th>Deletion Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for department in departments %}
+
+                                <tr>
+
+
+                                    <!-- DEPARTMENT DETAILS -->
+
+                                    <td>
+
+                                        #{{ department.department_id }}
+
+                                    </td>
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ department.department_name }}
+
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ department.location or '—' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ department.phone or '—' }}
+
+                                    </td>
+
+
+                                    <!-- DOCTOR COUNT -->
+
+                                    <td>
+
+                                        {% if department.doctor_count > 0 %}
+
+                                            <span class="badge assigned">
+
+                                                {{ department.doctor_count }}
+
+                                                Doctor{% if department.doctor_count != 1 %}s{% endif %}
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge unassigned">
+
+                                                No Assigned Doctors
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- DELETION STATUS -->
+
+                                    <td>
+
+                                        {% if department.doctor_count > 0 %}
+
+                                            <span class="badge protected">
+
+                                                Protected
+
+                                            </span>
+
+                                            <p class="muted">
+
+                                                Transfer assigned
+                                                doctors before deletion.
+
+                                            </p>
+
+                                        {% else %}
+
+                                            <span class="badge unassigned">
+
+                                                Eligible for Deletion
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- DEPARTMENT ACTIONS -->
+
+                                    <td>
+
+                                        <div class="action-group">
+
+                                            <a class="button primary-button"
+                                               href="{{ url_for(
+                                                   'admin_departments',
+                                                   edit=department.department_id
+                                               ) }}">
+
+                                                Edit Department
+
+                                            </a>
+
+
+                                            <!-- DELETE DEPARTMENT -->
+
+                                            {% if department.doctor_count == 0 %}
+
+                                                <details>
+
+                                                    <summary>
+
+                                                        Delete Department
+
+                                                    </summary>
+
+                                                    <div class="warning">
+
+                                                        This operation
+                                                        permanently deletes
+                                                        the department record.
+
+                                                        <br><br>
+
+                                                        <strong>
+
+                                                            {{ department.department_name }}
+
+                                                        </strong>
+
+                                                        <br><br>
+
+                                                        Historical appointment
+                                                        department snapshots
+                                                        will be preserved.
+
+                                                    </div>
+
+                                                    <form method="POST"
+                                                          action="{{ url_for(
+                                                              'admin_departments'
+                                                          ) }}">
+
+                                                        <input type="hidden"
+                                                               name="csrf_token"
+                                                               value="{{ csrf_token }}">
+
+                                                        <input type="hidden"
+                                                               name="action"
+                                                               value="delete">
+
+                                                        <input type="hidden"
+                                                               name="department_id"
+                                                               value="{{ department.department_id }}">
+
+                                                        <button type="submit"
+                                                                class="button danger-button">
+
+                                                            Confirm Deletion
+
+                                                        </button>
+
+                                                    </form>
+
+                                                </details>
+
+                                            {% else %}
+
+                                                <span class="muted">
+
+                                                    Deletion unavailable:
+                                                    doctors are assigned
+                                                    to this department.
+
+                                                </span>
+
+                                                <a class="button secondary-button"
+                                                   href="{{ url_for('admin_doctors') }}">
+
+                                                    Manage Doctors
+
+                                                </a>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <strong>No departments found.</strong>
+
+                    <p>
+
+                        Create a hospital department
+                        using the form above.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="form-actions">
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_doctors') }}">
+
+                Manage Doctors
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_appointments') }}">
+
+                Manage Appointments
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient History | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 94%;
+            max-width: 1350px;
+            margin: 30px auto;
+        }
+
+        .page-heading,
+        .patient-card,
+        .record-card {
+            background: white;
+            padding: 26px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-heading {
+            border-left: 5px solid #1763a6;
+        }
+
+        .record-card {
+            border-top: 4px solid #1763a6;
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 20px;
+            margin: 0 0 18px;
+        }
+
+        h4 {
+            color: #1763a6;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .record-header h3 {
+            margin: 0 0 8px;
+        }
+
+        .record-id {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .readonly,
+        .in_progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .own-record,
+        .completed,
+        .published {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .requested,
+        .unpublished {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .clinical-section {
+            margin-bottom: 22px;
+        }
+
+        .clinical-text {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .subsection {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 25px;
+            padding-top: 22px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #1763a6;
+            color: white;
+            padding: 13px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 7px;
+            color: #64748b;
+            padding: 22px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            background: #1763a6;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .page-heading,
+            .patient-card,
+            .record-card {
+                padding: 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Doctor Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('doctor_appointments') }}">
+
+            Back to Appointments
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+
+            <h2>Patient Medical History</h2>
+
+            <p class="subtitle">
+
+                Review the patient's clinical history,
+                previous diagnoses, prescriptions and
+                laboratory results.
+
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- PATIENT INFORMATION -->
+
+        <section class="patient-card">
+
+            <h3>Patient Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Patient ID
+                    </span>
+
+                    <span class="detail-value">
+                        #{{ patient.patient_id }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Full Name
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ patient.first_name }}
+                        {{ patient.last_name }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Date of Birth
+                    </span>
+
+                    <span class="detail-value">
+
+                        {% if patient.date_of_birth %}
+
+                            {{ patient.date_of_birth.strftime(
+                                '%d.%m.%Y'
+                            ) }}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Gender
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ patient.gender | capitalize
+                           if patient.gender
+                           else 'Not specified' }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Phone Number
+                    </span>
+
+                    <span class="detail-value">
+                        {{ patient.phone or '—' }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Email Address
+                    </span>
+
+                    <span class="detail-value">
+                        {{ patient.email or '—' }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Patient Status
+                    </span>
+
+                    <span class="detail-value">
+
+                        {% if patient.is_active %}
+                            Active
+                        {% else %}
+                            Inactive
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Total Medical Records
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ records | length }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCESS POLICIES -->
+
+        <div class="information">
+
+            <strong>Clinical Access Policies</strong>
+
+            <ul>
+
+                <li>
+
+                    Doctors may review the medical history
+                    of patients who have appointments
+                    assigned to them.
+
+                </li>
+
+                <li>
+
+                    Medical records created by other doctors
+                    are available for clinical review only.
+
+                </li>
+
+                <li>
+
+                    Only the responsible doctor may modify
+                    a medical record and its associated
+                    prescriptions or laboratory information.
+
+                </li>
+
+                <li>
+
+                    Both published and unpublished laboratory
+                    results are available to authorized doctors.
+
+                </li>
+
+                <li>
+
+                    Historical clinical information is preserved.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- MEDICAL HISTORY -->
+
+        {% if records %}
+
+            {% for record in records %}
+
+                <article class="record-card">
+
+                    <div class="record-header">
+
+                        <div>
+
+                            <h3>Medical Record</h3>
+
+                            <span class="record-id">
+
+                                Record #{{ record.record_id }}
+
+                            </span>
+
+                        </div>
+
+                        {% if record.doctor_id == current_user.doctor_id %}
+
+                            <span class="badge own-record">
+                                Your Medical Record
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge readonly">
+                                Read Only
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- RECORD DETAILS -->
+
+                    <div class="details-grid">
+
+                        <div class="detail-box">
+
+                            <span class="detail-label">
+                                Responsible Doctor
+                            </span>
+
+                            <span class="detail-value">
+
+                                Dr. {{ record.doctor_name }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-box">
+
+                            <span class="detail-label">
+                                Department
+                            </span>
+
+                            <span class="detail-value">
+
+                                {{ record.department }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-box">
+
+                            <span class="detail-label">
+                                Appointment Date &amp; Time
+                            </span>
+
+                            <span class="detail-value">
+
+                                {{ record.appointment_date }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-box">
+
+                            <span class="detail-label">
+                                Medical Record Date
+                            </span>
+
+                            <span class="detail-value">
+
+                                {% if record.record_date %}
+
+                                    {{ record.record_date.strftime(
+                                        '%d.%m.%Y'
+                                    ) }}
+
+                                {% else %}
+
+                                    —
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SYMPTOMS -->
+
+                    <section class="clinical-section">
+
+                        <h4>Symptoms</h4>
+
+                        <div class="clinical-text">{{ record.symptoms or 'No symptoms recorded.' }}</div>
+
+                    </section>
+
+
+                    <!-- DIAGNOSIS -->
+
+                    <section class="clinical-section">
+
+                        <h4>Diagnosis</h4>
+
+                        <div class="clinical-text">{{ record.diagnosis or 'No diagnosis recorded.' }}</div>
+
+                    </section>
+
+
+                    <!-- TREATMENT NOTES -->
+
+                    <section class="clinical-section">
+
+                        <h4>Treatment Notes</h4>
+
+                        <div class="clinical-text">{{ record.treatment_notes or 'No treatment notes recorded.' }}</div>
+
+                    </section>
+
+
+                    <!-- PRESCRIPTIONS -->
+
+                    <section class="subsection">
+
+                        <h3>
+
+                            Prescriptions
+                            ({{ record.prescriptions | length }})
+
+                        </h3>
+
+                        {% if record.prescriptions %}
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Medication</th>
+                                            <th>Dosage</th>
+                                            <th>Frequency</th>
+                                            <th>Duration</th>
+                                            <th>Instructions</th>
+                                            <th>Prescription Date</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        {% for prescription in record.prescriptions %}
+
+                                            <tr>
+
+                                                <td>
+
+                                                    <strong>
+                                                        {{ prescription.medication_name }}
+                                                    </strong>
+
+                                                </td>
+
+                                                <td>
+
+                                                    {{ prescription.dosage or '—' }}
+
+                                                </td>
+
+                                                <td>
+
+                                                    {{ prescription.frequency or '—' }}
+
+                                                </td>
+
+                                                <td>
+
+                                                    {% if prescription.duration_days is not none %}
+
+                                                        {{ prescription.duration_days }}
+                                                        day{% if prescription.duration_days != 1 %}s{% endif %}
+
+                                                    {% else %}
+
+                                                        —
+
+                                                    {% endif %}
+
+                                                </td>
+
+                                                <td>
+
+                                                    {{ prescription.instructions or '—' }}
+
+                                                </td>
+
+                                                <td>
+
+                                                    {% if prescription.prescribed_at %}
+
+                                                        {{ prescription.prescribed_at.strftime(
+                                                            '%d.%m.%Y'
+                                                        ) }}
+
+                                                    {% else %}
+
+                                                        —
+
+                                                    {% endif %}
+
+                                                </td>
+
+                                            </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="empty-message">
+
+                                No prescriptions recorded
+                                for this medical record.
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+
+                    <!-- LABORATORY TESTS AND RESULTS -->
+
+                    <section class="subsection">
+
+                        <h3>
+
+                            Laboratory Tests
+                            ({{ record.lab_tests | length }})
+
+                        </h3>
+
+                        {% if record.lab_tests %}
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Test Name</th>
+                                            <th>Order Date</th>
+                                            <th>Status</th>
+                                            <th>Result</th>
+                                            <th>Reference Range</th>
+                                            <th>Result Date</th>
+                                            <th>Publication</th>
+                                            <th>Clinical Notes</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        {% for lab_test in record.lab_tests %}
+
+                                            <tr>
+
+                                                <td>
+
+                                                    <strong>
+                                                        {{ lab_test.test_name }}
+                                                    </strong>
+
+                                                </td>
+
+                                                <td>
+
+                                                    {% if lab_test.ordered_at %}
+
+                                                        {{ lab_test.ordered_at.strftime(
+                                                            '%d.%m.%Y %H:%M'
+                                                        ) }}
+
+                                                    {% else %}
+
+                                                        —
+
+                                                    {% endif %}
+
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="badge {{ lab_test.status }}">
+
+                                                        {{ lab_test.status
+                                                           | replace('_', ' ')
+                                                           | title }}
+
+                                                    </span>
+
+                                                </td>
+
+                                                {% if lab_test.result %}
+
+                                                    <td>
+
+                                                        {{ lab_test.result.result_value }}
+
+                                                        {{ lab_test.result.unit or '' }}
+
+                                                    </td>
+
+                                                    <td>
+
+                                                        {{ lab_test.result.reference_range
+                                                           or '—' }}
+
+                                                    </td>
+
+                                                    <td>
+
+                                                        {% if lab_test.result.result_date %}
+
+                                                            {{ lab_test.result.result_date.strftime(
+                                                                '%d.%m.%Y'
+                                                            ) }}
+
+                                                        {% else %}
+
+                                                            —
+
+                                                        {% endif %}
+
+                                                    </td>
+
+                                                    <td>
+
+                                                        {% if lab_test.result.is_published %}
+
+                                                            <span class="badge published">
+
+                                                                Published
+
+                                                            </span>
+
+                                                        {% else %}
+
+                                                            <span class="badge unpublished">
+
+                                                                Unpublished
+
+                                                            </span>
+
+                                                        {% endif %}
+
+                                                    </td>
+
+                                                    <td>
+
+                                                        {{ lab_test.result.notes or '—' }}
+
+                                                    </td>
+
+                                                {% else %}
+
+                                                    <td colspan="5">
+
+                                                        <span class="muted">
+
+                                                            No laboratory result
+                                                            has been recorded.
+
+                                                        </span>
+
+                                                    </td>
+
+                                                {% endif %}
+
+                                            </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="empty-message">
+
+                                No laboratory tests recorded
+                                for this medical record.
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+
+                    <!-- RECORD MANAGEMENT PERMISSION -->
+
+                    {% if record.doctor_id == current_user.doctor_id %}
+
+                        <div class="navigation">
+
+                            <a class="button"
+                               href="{{ url_for(
+                                   'doctor_medical_record',
+                                   appointment_id=record.appointment_id
+                               ) }}">
+
+                                Manage Medical Record
+
+                            </a>
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="muted">
+
+                            This record belongs to another doctor.
+                            You have read-only access.
+
+                        </p>
+
+                    {% endif %}
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <strong>No medical history found.</strong>
+
+                <p>
+
+                    This patient does not currently
+                    have any recorded clinical history.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a class="button secondary-button"
+               href="{{ url_for('doctor_appointments') }}">
+
+                Back to Appointments
+
+            </a>
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

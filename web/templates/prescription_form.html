@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prescription | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 92%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 18px;
+            margin: 0 0 18px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .diagnosis-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .clinical-text {
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .scheduled {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Doctor Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for(
+               'doctor_medical_record',
+               appointment_id=record.appointment_id
+           ) }}">
+
+            Back to Medical Record
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>
+
+                {% if prescription %}
+                    Edit Prescription
+                {% else %}
+                    Add Prescription
+                {% endif %}
+
+            </h2>
+
+            <p class="subtitle">
+
+                Manage medication information associated
+                with the selected patient's medical record.
+
+            </p>
+
+
+            <!-- MEDICAL RECORD DETAILS -->
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Patient
+                    </span>
+
+                    <span class="detail-value">
+                        {{ record.patient_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Department
+                    </span>
+
+                    <span class="detail-value">
+                        {{ record.department }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Medical Record ID
+                    </span>
+
+                    <span class="detail-value">
+                        #{{ record.record_id }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Appointment Status
+                    </span>
+
+                    <span class="badge {{ record.appointment_status }}">
+
+                        {{ record.appointment_status | capitalize }}
+
+                    </span>
+
+                </div>
+
+                {% if prescription %}
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Prescription ID
+                        </span>
+
+                        <span class="detail-value">
+                            #{{ prescription.prescription_id }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DIAGNOSIS -->
+
+            <div class="diagnosis-box">
+
+                <h3>Related Diagnosis</h3>
+
+                <div class="clinical-text">{{ record.diagnosis or 'No diagnosis recorded.' }}</div>
+
+            </div>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+
+                    <div class="flash-message" role="status">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- CANCELLED APPOINTMENT POLICY -->
+
+            {% if record.appointment_status == 'cancelled' %}
+
+                <div class="warning">
+
+                    <strong>Cancelled Appointment</strong>
+
+                    <p>
+
+                        New prescriptions cannot be created
+                        for cancelled appointments.
+
+                    </p>
+
+                    {% if prescription %}
+
+                        This existing prescription may still
+                        be corrected by the responsible doctor.
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- PRESCRIPTION FORM -->
+
+            {% if record.appointment_status != 'cancelled'
+                  or prescription %}
+
+                <form method="POST"
+                      action="{{ url_for(
+                          'doctor_prescription',
+                          record_id=record.record_id
+                      ) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    {% if prescription %}
+
+                        <input type="hidden"
+                               name="prescription_id"
+                               value="{{ prescription.prescription_id }}">
+
+                    {% endif %}
+
+                    <h3>Medication Information</h3>
+
+
+                    <!-- MEDICATION NAME -->
+
+                    <div class="form-group">
+
+                        <label for="medication_name">
+
+                            Medication Name
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="medication_name"
+                               name="medication_name"
+                               maxlength="150"
+                               value="{{ (prescription.medication_name or '') if prescription else '' }}"
+                               placeholder="Enter medication name"
+                               required>
+
+                    </div>
+
+
+                    <!-- DOSAGE AND FREQUENCY -->
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="dosage">
+
+                                Dosage
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="dosage"
+                                   name="dosage"
+                                   maxlength="100"
+                                   value="{{ (prescription.dosage or '') if prescription else '' }}"
+                                   placeholder="Enter prescribed dosage"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="frequency">
+
+                                Frequency
+
+                            </label>
+
+                            <input type="text"
+                                   id="frequency"
+                                   name="frequency"
+                                   maxlength="100"
+                                   value="{{ (prescription.frequency or '') if prescription else '' }}"
+                                   placeholder="Enter medication frequency">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TREATMENT DURATION -->
+
+                    <div class="form-group">
+
+                        <label for="duration_days">
+
+                            Treatment Duration (Days)
+
+                        </label>
+
+                        <input type="number"
+                               id="duration_days"
+                               name="duration_days"
+                               min="1"
+                               max="2147483647"
+                               step="1"
+                               value="{{ prescription.duration_days if prescription and prescription.duration_days is not none else '' }}"
+                               placeholder="Enter number of days">
+
+                        <p class="help-text">
+
+                            Duration must be a positive
+                            whole number when provided.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- MEDICATION INSTRUCTIONS -->
+
+                    <div class="form-group">
+
+                        <label for="instructions">
+
+                            Additional Instructions
+
+                        </label>
+
+                        <textarea
+                            id="instructions"
+                            name="instructions"
+                            maxlength="10000"
+                            placeholder="Enter medication instructions and additional clinical notes.">{{ (prescription.instructions or '') if prescription else '' }}</textarea>
+
+                    </div>
+
+
+                    <!-- PRESCRIPTION POLICIES -->
+
+                    <div class="information">
+
+                        <strong>Prescription Information</strong>
+
+                        <p>
+
+                            Only the doctor responsible
+                            for this medical record can create
+                            or update its prescriptions.
+
+                        </p>
+
+                        Saved prescriptions are preserved
+                        in the patient's medical history
+                        and can be viewed by the patient.
+
+                    </div>
+
+                    <p class="help-text">
+
+                        Fields marked with an asterisk (*)
+                        are required.
+
+                    </p>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <a class="button secondary-button"
+                           href="{{ url_for(
+                               'doctor_medical_record',
+                               appointment_id=record.appointment_id
+                           ) }}">
+
+                            Back to Medical Record
+
+                        </a>
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            {% if prescription %}
+
+                                Update Prescription
+
+                            {% else %}
+
+                                Save Prescription
+
+                            {% endif %}
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <a class="button secondary-button"
+                   href="{{ url_for(
+                       'doctor_medical_record',
+                       appointment_id=record.appointment_id
+                   ) }}">
+
+                    Back to Medical Record
+
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

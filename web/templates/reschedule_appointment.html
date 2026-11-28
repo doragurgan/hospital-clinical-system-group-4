@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reschedule Appointment | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 92%;
+            max-width: 760px;
+            margin: 35px auto;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .appointment-details {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .detail-value {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .information {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .flash-message {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% set back_endpoint =
+        'doctor_appointments'
+        if current_user.role == 'doctor'
+        else 'patient_appointments'
+    %}
+
+    {% set reschedule_endpoint =
+        'doctor_reschedule_appointment'
+        if current_user.role == 'doctor'
+        else 'patient_reschedule_appointment'
+    %}
+
+    <header>
+
+        <div>
+
+            <h1>Hospital Clinical Information System</h1>
+
+            <p>
+                {{ current_user.role | capitalize }} Portal
+                | {{ current_user.username }}
+            </p>
+
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>Reschedule Appointment</h2>
+
+            <p class="subtitle">
+
+                Select a new date and time for the
+                existing appointment.
+
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+
+                    <div class="flash-message" role="alert">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- CURRENT APPOINTMENT -->
+
+            <div class="appointment-details">
+
+                <h3>Current Appointment Details</h3>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Appointment ID
+                    </span>
+
+                    <span class="detail-value">
+                        #{{ appointment.appointment_id }}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Patient
+                    </span>
+
+                    <span class="detail-value">
+                        {{ appointment.patient_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Doctor
+                    </span>
+
+                    <span class="detail-value">
+                        Dr. {{ appointment.doctor_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Department
+                    </span>
+
+                    <span class="detail-value">
+                        {{ appointment.department }}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Current Date &amp; Time
+                    </span>
+
+                    <span class="detail-value">
+                        {{ appointment.date }}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Reschedule Count
+                    </span>
+
+                    <span class="detail-value">
+                        {{ appointment.reschedule_count }} / 2
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Remaining Reschedules
+                    </span>
+
+                    <span class="detail-value">
+                        {{ 2 - appointment.reschedule_count }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESCHEDULING POLICIES -->
+
+            <div class="information">
+
+                <strong>Rescheduling Policies</strong>
+
+                <ul>
+
+                    <li>
+                        Appointments can be rescheduled at
+                        least 12 hours before their current
+                        scheduled time.
+                    </li>
+
+                    <li>
+                        Each appointment can be rescheduled
+                        a maximum of two times in total.
+                    </li>
+
+                    <li>
+                        Changes made by both the patient
+                        and doctor count towards this limit.
+                    </li>
+
+                    <li>
+                        The assigned doctor and patient
+                        will remain unchanged.
+                    </li>
+
+                    <li>
+                        The previous time slot will become
+                        available after a successful change.
+                    </li>
+
+                    <li>
+                        All appointment times are in
+                        Turkey local time.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            {% if appointment.status == 'scheduled'
+                  and appointment.reschedule_count < 2
+                  and appointment.patient_active
+                  and appointment.doctor_active %}
+
+
+                <!-- RESCHEDULE FORM -->
+
+                <form method="POST"
+                      action="{{ url_for(
+                          reschedule_endpoint,
+                          appointment_id=appointment.appointment_id
+                      ) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <h3>New Appointment Date &amp; Time</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="appointment_date">
+
+                                New Appointment Date *
+
+                            </label>
+
+                            <input type="date"
+                                   id="appointment_date"
+                                   name="appointment_date"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="appointment_time">
+
+                                New Appointment Time *
+
+                            </label>
+
+                            <select id="appointment_time"
+                                    name="appointment_time"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        selected>
+
+                                    Choose a time
+
+                                </option>
+
+                                {% for hour in range(24) %}
+
+                                    {% for minute in [0, 30] %}
+
+                                        {% set slot = '%02d:%02d'
+                                            | format(hour, minute) %}
+
+                                        <option value="{{ slot }}">
+                                            {{ slot }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                {% endfor %}
+
+                            </select>
+
+                            <p class="help-text">
+                                30-minute appointment intervals.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="warning">
+
+                        <strong>Please note:</strong>
+
+                        A successful reschedule will use one
+                        of your remaining reschedule opportunities.
+
+                        The previous date and time will be
+                        replaced by the new appointment date
+                        and time.
+
+                    </div>
+
+                    <p class="help-text">
+
+                        The system checks the selected time
+                        slot for conflicts when you submit
+                        this form.
+
+                    </p>
+
+                    <div class="form-actions">
+
+                        <a class="button secondary-button"
+                           href="{{ url_for(back_endpoint) }}">
+
+                            Back to Appointments
+
+                        </a>
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            Confirm Reschedule
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="warning">
+
+                    This appointment is not eligible
+                    for rescheduling.
+
+                </div>
+
+                <a class="button secondary-button"
+                   href="{{ url_for(back_endpoint) }}">
+
+                    Back to Appointments
+
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

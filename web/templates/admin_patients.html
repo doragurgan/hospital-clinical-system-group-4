@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 96%;
+            max-width: 1550px;
+            margin: 30px auto;
+        }
+
+        .page-heading,
+        .section {
+            background: white;
+            padding: 26px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-heading {
+            border-left: 5px solid #1763a6;
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-top: 4px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .summary-number {
+            color: #1763a6;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input:not([type="checkbox"]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .success-button {
+            background: #15803d;
+            color: white;
+        }
+
+        .success-button:hover {
+            background: #166534;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .danger-button:hover {
+            background: #991b1b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .no-account {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #1763a6;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef6ff;
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 150px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .verification {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 18px;
+            border-radius: 7px;
+            margin: 15px 0 22px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-weight: normal;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            accent-color: #1763a6;
+        }
+
+        details {
+            width: 100%;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            padding: 25px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .section,
+            .page-heading {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Administrator Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h2>Patient Management</h2>
+
+            <p class="subtitle">
+
+                Manage patient information, patient status
+                and login accounts associated with existing
+                hospital patient records.
+
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- PATIENT SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>Total Patients</h3>
+
+                <div class="summary-number">
+
+                    {{ patients | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Active Patients</h3>
+
+                <div class="summary-number">
+
+                    {{ patients
+                       | selectattr('is_active')
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Inactive Patients</h3>
+
+                <div class="summary-number">
+
+                    {{ patients
+                       | rejectattr('is_active')
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Patients Without Accounts</h3>
+
+                <div class="summary-number">
+
+                    {{ patients
+                       | rejectattr('user_id')
+                       | list
+                       | length }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PATIENT MANAGEMENT POLICIES -->
+
+        <div class="information">
+
+            <strong>Patient Management Policies</strong>
+
+            <ul>
+
+                <li>
+
+                    Administrators may update patient
+                    personal and contact information.
+
+                </li>
+
+                <li>
+
+                    Patients with future scheduled
+                    appointments cannot be deactivated.
+
+                </li>
+
+                <li>
+
+                    Inactive patients cannot book
+                    new appointments.
+
+                </li>
+
+                <li>
+
+                    Patient records and historical clinical
+                    information are never permanently deleted.
+
+                </li>
+
+                <li>
+
+                    Patient status and login account status
+                    are managed separately.
+
+                </li>
+
+                <li>
+
+                    Existing patients without login accounts
+                    must have their identities verified
+                    before an account is created.
+
+                </li>
+
+                <li>
+
+                    Administrators cannot modify clinical
+                    diagnoses, prescriptions or laboratory
+                    results.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- EDIT PATIENT INFORMATION -->
+
+        {% if edit_patient %}
+
+            <section class="section">
+
+                <h3>
+
+                    Edit Patient #{{ edit_patient.patient_id }}
+
+                    — {{ edit_patient.first_name }}
+                    {{ edit_patient.last_name }}
+
+                </h3>
+
+                <form method="POST"
+                      action="{{ url_for('admin_patients') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <input type="hidden"
+                           name="action"
+                           value="update">
+
+                    <input type="hidden"
+                           name="patient_id"
+                           value="{{ edit_patient.patient_id }}">
+
+                    <div class="form-grid">
+
+
+                        <!-- FIRST NAME -->
+
+                        <div class="form-group">
+
+                            <label for="first_name">
+
+                                First Name
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="first_name"
+                                   name="first_name"
+                                   maxlength="50"
+                                   value="{{ edit_patient.first_name }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- LAST NAME -->
+
+                        <div class="form-group">
+
+                            <label for="last_name">
+
+                                Last Name
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="last_name"
+                                   name="last_name"
+                                   maxlength="50"
+                                   value="{{ edit_patient.last_name }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- DATE OF BIRTH -->
+
+                        <div class="form-group">
+
+                            <label for="date_of_birth">
+
+                                Date of Birth
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="date"
+                                   id="date_of_birth"
+                                   name="date_of_birth"
+                                   value="{{ edit_patient.date_of_birth.strftime('%Y-%m-%d') if edit_patient.date_of_birth else '' }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- GENDER -->
+
+                        <div class="form-group">
+
+                            <label for="gender">
+                                Gender
+                            </label>
+
+                            <select id="gender"
+                                    name="gender">
+
+                                <option value=""
+                                    {% if not edit_patient.gender %}
+                                        selected
+                                    {% endif %}>
+
+                                    Not specified
+
+                                </option>
+
+                                <option value="male"
+                                    {% if edit_patient.gender == 'male' %}
+                                        selected
+                                    {% endif %}>
+
+                                    Male
+
+                                </option>
+
+                                <option value="female"
+                                    {% if edit_patient.gender == 'female' %}
+                                        selected
+                                    {% endif %}>
+
+                                    Female
+
+                                </option>
+
+                                <option value="other"
+                                    {% if edit_patient.gender == 'other' %}
+                                        selected
+                                    {% endif %}>
+
+                                    Other
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PHONE NUMBER -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   maxlength="20"
+                                   value="{{ edit_patient.phone or '' }}">
+
+                        </div>
+
+
+                        <!-- EMAIL ADDRESS -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   maxlength="100"
+                                   value="{{ edit_patient.email or '' }}">
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="form-group full-width">
+
+                            <label for="address">
+                                Address
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                maxlength="1000">{{ edit_patient.address or '' }}</textarea>
+
+                        </div>
+
+                    </div>
+
+                    <p class="help-text">
+
+                        Updating personal information does not
+                        delete or replace the patient's existing
+                        appointments and clinical records.
+
+                    </p>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            Save Patient Information
+
+                        </button>
+
+                        <a class="button secondary-button"
+                           href="{{ url_for('admin_patients') }}">
+
+                            Cancel Editing
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- LINK EXISTING PATIENT ACCOUNT -->
+
+            <section class="section">
+
+                <h3>Patient Login Account</h3>
+
+                {% if edit_patient.user_id %}
+
+                    <p>
+
+                        <strong>Username:</strong>
+
+                        {{ edit_patient.username }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Account Status:</strong>
+
+                        {% if edit_patient.account_active %}
+
+                            <span class="badge active">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge inactive">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+                    <div class="information">
+
+                        This patient already has an associated
+                        login account.
+
+                        A second account cannot be created
+                        for the same patient record.
+
+                    </div>
+
+                {% else %}
+
+                    <div class="warning">
+
+                        <strong>Identity Verification Required</strong>
+
+                        <p>
+
+                            This patient has an existing hospital
+                            record but does not have a login account.
+
+                        </p>
+
+                        Verify the patient's identity before
+                        granting access to personal and clinical
+                        information.
+
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('admin_patients') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <input type="hidden"
+                               name="action"
+                               value="link_account">
+
+                        <input type="hidden"
+                               name="patient_id"
+                               value="{{ edit_patient.patient_id }}">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="account_username">
+
+                                    Username
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="text"
+                                       id="account_username"
+                                       name="username"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="account_password">
+
+                                    Password
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input type="password"
+                                       id="account_password"
+                                       name="password"
+                                       minlength="12"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <p class="help-text">
+
+                                    At least 12 characters
+                                    and no more than 72 UTF-8 bytes.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="verification">
+
+                            <label class="checkbox-label">
+
+                                <input type="checkbox"
+                                       name="identity_verified"
+                                       value="yes"
+                                       required>
+
+                                I confirm that the patient's
+                                identity has been verified and
+                                that this login account belongs
+                                to the correct patient.
+
+                            </label>
+
+                        </div>
+
+                        <button type="submit"
+                                class="button success-button">
+
+                            Create and Link Patient Account
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- PATIENT LIST -->
+
+        <section class="section">
+
+            <h3>
+
+                Registered Patients
+                ({{ patients | length }})
+
+            </h3>
+
+            {% if patients %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Patient ID</th>
+                                <th>Full Name</th>
+                                <th>Date of Birth</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Patient Status</th>
+                                <th>Login Account</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for patient in patients %}
+
+                                <tr>
+
+                                    <td>
+
+                                        #{{ patient.patient_id }}
+
+                                    </td>
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ patient.first_name }}
+                                            {{ patient.last_name }}
+
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if patient.date_of_birth %}
+
+                                            {{ patient.date_of_birth.strftime(
+                                                '%d.%m.%Y'
+                                            ) }}
+
+                                        {% else %}
+
+                                            —
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ patient.gender | capitalize
+                                           if patient.gender
+                                           else '—' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ patient.phone or '—' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ patient.email or '—' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ patient.address or '—' }}
+
+                                    </td>
+
+
+                                    <!-- PATIENT STATUS -->
+
+                                    <td>
+
+                                        {% if patient.is_active %}
+
+                                            <span class="badge active">
+                                                Active
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge inactive">
+                                                Inactive
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- LOGIN ACCOUNT STATUS -->
+
+                                    <td>
+
+                                        {% if patient.user_id %}
+
+                                            <strong>
+                                                {{ patient.username }}
+                                            </strong>
+
+                                            <br>
+
+                                            {% if patient.account_active %}
+
+                                                <span class="badge active">
+
+                                                    Active Account
+
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge inactive">
+
+                                                    Inactive Account
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        {% else %}
+
+                                            <span class="badge no-account">
+
+                                                No Account
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- PATIENT ACTIONS -->
+
+                                    <td>
+
+                                        <div class="action-group">
+
+                                            <a class="button primary-button"
+                                               href="{{ url_for(
+                                                   'admin_patients',
+                                                   edit=patient.patient_id
+                                               ) }}">
+
+                                                Edit Patient
+
+                                            </a>
+
+                                            {% if not patient.user_id %}
+
+                                                <a class="button success-button"
+                                                   href="{{ url_for(
+                                                       'admin_patients',
+                                                       edit=patient.patient_id
+                                                   ) }}">
+
+                                                    Link Account
+
+                                                </a>
+
+                                            {% endif %}
+
+
+                                            <!-- DEACTIVATE PATIENT -->
+
+                                            {% if patient.is_active %}
+
+                                                <details>
+
+                                                    <summary>
+
+                                                        Deactivate Patient
+
+                                                    </summary>
+
+                                                    <p class="muted">
+
+                                                        The patient's clinical
+                                                        records will be preserved.
+
+                                                        Future scheduled
+                                                        appointments must be
+                                                        resolved first.
+
+                                                    </p>
+
+                                                    <form method="POST"
+                                                          action="{{ url_for(
+                                                              'admin_patients'
+                                                          ) }}">
+
+                                                        <input type="hidden"
+                                                               name="csrf_token"
+                                                               value="{{ csrf_token }}">
+
+                                                        <input type="hidden"
+                                                               name="action"
+                                                               value="toggle_status">
+
+                                                        <input type="hidden"
+                                                               name="patient_id"
+                                                               value="{{ patient.patient_id }}">
+
+                                                        <button type="submit"
+                                                                class="button danger-button">
+
+                                                            Confirm Deactivation
+
+                                                        </button>
+
+                                                    </form>
+
+                                                </details>
+
+
+                                            <!-- REACTIVATE PATIENT -->
+
+                                            {% else %}
+
+                                                <form method="POST"
+                                                      action="{{ url_for(
+                                                          'admin_patients'
+                                                      ) }}">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token }}">
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="toggle_status">
+
+                                                    <input type="hidden"
+                                                           name="patient_id"
+                                                           value="{{ patient.patient_id }}">
+
+                                                    <button type="submit"
+                                                            class="button success-button">
+
+                                                        Reactivate Patient
+
+                                                    </button>
+
+                                                </form>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    No registered patients found.
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="form-actions">
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_appointments') }}">
+
+                Manage Appointments
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

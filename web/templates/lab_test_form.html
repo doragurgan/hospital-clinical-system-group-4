@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratory Test | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 92%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 18px;
+            margin: 0 0 18px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .diagnosis-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .clinical-text {
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .success-button {
+            background: #15803d;
+            color: white;
+        }
+
+        .success-button:hover {
+            background: #166534;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .scheduled,
+        .in_progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .requested {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .result-section {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 28px;
+            padding-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Doctor Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for(
+               'doctor_medical_record',
+               appointment_id=record.appointment_id
+           ) }}">
+
+            Back to Medical Record
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>
+
+                {% if lab_test %}
+                    Edit Laboratory Test
+                {% else %}
+                    Order Laboratory Test
+                {% endif %}
+
+            </h2>
+
+            <p class="subtitle">
+
+                Order and manage laboratory tests associated
+                with the selected patient's medical record.
+
+            </p>
+
+
+            <!-- MEDICAL RECORD DETAILS -->
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Patient
+                    </span>
+
+                    <span class="detail-value">
+                        {{ record.patient_name }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Department
+                    </span>
+
+                    <span class="detail-value">
+                        {{ record.department }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Medical Record ID
+                    </span>
+
+                    <span class="detail-value">
+                        #{{ record.record_id }}
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Appointment Status
+                    </span>
+
+                    <span class="badge {{ record.appointment_status }}">
+
+                        {{ record.appointment_status | capitalize }}
+
+                    </span>
+
+                </div>
+
+                {% if lab_test %}
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Laboratory Test ID
+                        </span>
+
+                        <span class="detail-value">
+                            #{{ lab_test.lab_test_id }}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Order Date
+                        </span>
+
+                        <span class="detail-value">
+
+                            {% if lab_test.ordered_at %}
+
+                                {{ lab_test.ordered_at.strftime(
+                                    '%d.%m.%Y %H:%M'
+                                ) }}
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Current Test Status
+                        </span>
+
+                        <span class="badge {{ lab_test.status }}">
+
+                            {{ lab_test.status
+                               | replace('_', ' ')
+                               | title }}
+
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RELATED DIAGNOSIS -->
+
+            <div class="diagnosis-box">
+
+                <h3>Related Diagnosis</h3>
+
+                <div class="clinical-text">{{ record.diagnosis or 'No diagnosis recorded.' }}</div>
+
+            </div>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+
+                    <div class="flash-message" role="status">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- CANCELLED APPOINTMENT POLICY -->
+
+            {% if record.appointment_status == 'cancelled' %}
+
+                <div class="warning">
+
+                    <strong>Cancelled Appointment</strong>
+
+                    <p>
+
+                        New laboratory tests cannot be ordered
+                        for cancelled appointments.
+
+                    </p>
+
+                    {% if lab_test %}
+
+                        Existing laboratory tests may still
+                        be corrected, and their results may
+                        be entered or updated.
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- LABORATORY TEST FORM -->
+
+            {% if record.appointment_status != 'cancelled'
+                  or lab_test %}
+
+                <form method="POST"
+                      action="{{ url_for(
+                          'doctor_lab_test',
+                          record_id=record.record_id
+                      ) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    {% if lab_test %}
+
+                        <input type="hidden"
+                               name="lab_test_id"
+                               value="{{ lab_test.lab_test_id }}">
+
+                    {% endif %}
+
+                    <h3>Laboratory Test Information</h3>
+
+
+                    <!-- TEST NAME -->
+
+                    <div class="form-group">
+
+                        <label for="test_name">
+
+                            Test Name
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="test_name"
+                               name="test_name"
+                               maxlength="150"
+                               value="{{ (lab_test.test_name or '') if lab_test else '' }}"
+                               placeholder="Enter laboratory test name"
+                               required>
+
+                    </div>
+
+
+                    <!-- TEST STATUS -->
+
+                    {% if lab_test %}
+
+                        <div class="form-group">
+
+                            <label for="status">
+
+                                Test Status
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select id="status"
+                                    name="status"
+                                    required>
+
+                                <option value="requested"
+                                    {% if lab_test.status == 'requested' %}
+                                        selected
+                                    {% endif %}>
+
+                                    Requested
+
+                                </option>
+
+                                <option value="in_progress"
+                                    {% if lab_test.status == 'in_progress' %}
+                                        selected
+                                    {% endif %}>
+
+                                    In Progress
+
+                                </option>
+
+                                <option value="completed"
+                                    {% if lab_test.status == 'completed' %}
+                                        selected
+                                    {% endif %}>
+
+                                    Completed
+
+                                </option>
+
+                            </select>
+
+                            <p class="help-text">
+
+                                A laboratory test with an existing
+                                result must remain completed.
+
+                            </p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="form-group">
+
+                            <label>Initial Test Status</label>
+
+                            <span class="badge requested">
+
+                                Requested
+
+                            </span>
+
+                            <p class="help-text">
+
+                                New laboratory tests are
+                                automatically created with
+                                Requested status.
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- LABORATORY TEST POLICIES -->
+
+                    <div class="information">
+
+                        <strong>Laboratory Test Policies</strong>
+
+                        <ul>
+
+                            <li>
+
+                                Laboratory tests must be
+                                associated with a medical record.
+
+                            </li>
+
+                            <li>
+
+                                Only the responsible doctor
+                                can create or update the test.
+
+                            </li>
+
+                            <li>
+
+                                Each laboratory test can have
+                                a maximum of one test result.
+
+                            </li>
+
+                            <li>
+
+                                Saving a test result automatically
+                                sets the test status to Completed.
+
+                            </li>
+
+                            <li>
+
+                                Patients can access only
+                                published laboratory results.
+
+                            </li>
+
+                            <li>
+
+                                Existing laboratory records
+                                are preserved.
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <p class="help-text">
+
+                        Fields marked with an asterisk (*)
+                        are required.
+
+                    </p>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <a class="button secondary-button"
+                           href="{{ url_for(
+                               'doctor_medical_record',
+                               appointment_id=record.appointment_id
+                           ) }}">
+
+                            Back to Medical Record
+
+                        </a>
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            {% if lab_test %}
+
+                                Update Laboratory Test
+
+                            {% else %}
+
+                                Order Laboratory Test
+
+                            {% endif %}
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <a class="button secondary-button"
+                   href="{{ url_for(
+                       'doctor_medical_record',
+                       appointment_id=record.appointment_id
+                   ) }}">
+
+                    Back to Medical Record
+
+                </a>
+
+            {% endif %}
+
+
+            <!-- TEST RESULT MANAGEMENT -->
+
+            {% if lab_test %}
+
+                <section class="result-section">
+
+                    <h3>Laboratory Test Result</h3>
+
+                    <p class="subtitle">
+
+                        Enter or update the result associated
+                        with this laboratory test and manage
+                        its publication status.
+
+                    </p>
+
+                    <a class="button success-button"
+                       href="{{ url_for(
+                           'doctor_test_result',
+                           lab_test_id=lab_test.lab_test_id
+                       ) }}">
+
+                        Manage Test Result
+
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+
+    </footer>
+
+</body>
+</html>

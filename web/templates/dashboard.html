@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .brand p {
+            font-size: 13px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .user-details {
+            text-align: right;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .role {
+            text-transform: capitalize;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .logout-button {
+            padding: 10px 18px;
+            border: 1px solid white;
+            border-radius: 6px;
+            background: transparent;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border-left: 5px solid #1763a6;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome h2 {
+            margin: 0 0 12px;
+            color: #1763a6;
+            font-size: 26px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #243447;
+            font-size: 20px;
+            margin: 28px 0 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            color: #1763a6;
+            margin: 0 0 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 22px;
+            flex-grow: 1;
+        }
+
+        .card-link {
+            display: block;
+            background: #1763a6;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .card-link:hover {
+            background: #124f85;
+        }
+
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .account-section {
+            margin-top: 35px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .account-section h3 {
+            margin-top: 0;
+            color: #b91c1c;
+        }
+
+        .account-section p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        summary {
+            color: #b91c1c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .deactivate-form {
+            margin-top: 20px;
+            max-width: 400px;
+        }
+
+        .deactivate-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .deactivate-form input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation {
+            display: flex !important;
+            align-items: flex-start;
+            gap: 8px;
+            font-weight: normal !important;
+            line-height: 1.6;
+            margin-bottom: 15px !important;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .danger-button:hover {
+            background: #991b1b;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+
+            .user-details {
+                text-align: left;
+            }
+
+            main {
+                width: 92%;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="brand">
+            <h1>Hospital Clinical Information System</h1>
+            <p>CMPE 341 — Group 4</p>
+        </div>
+
+        <div class="user-section">
+
+            <div class="user-details">
+                <strong>{{ current_user.username }}</strong>
+                <div class="role">
+                    {{ current_user.role }}
+                </div>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button class="logout-button" type="submit">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- ================= PATIENT ================= -->
+
+        {% if current_user.role == 'patient' %}
+
+            <section class="welcome">
+
+                <h2>Patient Dashboard</h2>
+
+                <p>
+                    Welcome, {{ current_user.username }}.
+                    Manage your appointments and securely
+                    access your medical information.
+                </p>
+
+            </section>
+
+            <h2 class="section-title">Patient Services</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>My Appointments</h3>
+
+                    <p>
+                        View upcoming, past and cancelled
+                        appointments. Cancel or reschedule
+                        eligible appointments.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('patient_appointments') }}">
+                        View My Appointments
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Book Appointment</h3>
+
+                    <p>
+                        Select an available doctor and schedule
+                        a new hospital appointment.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('book_appointment') }}">
+                        Book Appointment
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Medical History</h3>
+
+                    <p>
+                        View your medical records, diagnoses,
+                        treatment notes and prescriptions.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('patient_medical_history') }}">
+                        View Medical History
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Laboratory Results</h3>
+
+                    <p>
+                        Access laboratory results that have
+                        been published by your doctors.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('patient_lab_results') }}">
+                        View Lab Results
+                    </a>
+
+                </article>
+
+            </div>
+
+            <section class="account-section">
+
+                <h3>Account Settings</h3>
+
+                <details>
+
+                    <summary>Deactivate My Account</summary>
+
+                    <p>
+                        Deactivating your account disables your
+                        login access. Your appointments and
+                        medical records will be preserved.
+                    </p>
+
+                    <p>
+                        Contact the hospital administrator
+                        if you require assistance afterwards.
+                    </p>
+
+                    <form class="deactivate-form"
+                          method="POST"
+                          action="{{ url_for(
+                              'patient_deactivate_account'
+                          ) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <label for="password">
+                            Confirm your password
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               autocomplete="current-password"
+                               required>
+
+                        <label class="confirmation">
+
+                            <input type="checkbox" required>
+
+                            I understand that I will lose access
+                            to my login account.
+
+                        </label>
+
+                        <button class="danger-button"
+                                type="submit">
+                            Deactivate My Account
+                        </button>
+
+                    </form>
+
+                </details>
+
+            </section>
+
+
+        <!-- ================= DOCTOR ================= -->
+
+        {% elif current_user.role == 'doctor' %}
+
+            <section class="welcome">
+
+                <h2>Doctor Dashboard</h2>
+
+                <p>
+                    Welcome, {{ current_user.username }}.
+                    Manage your appointments and provide
+                    clinical services to your patients.
+                </p>
+
+            </section>
+
+            <h2 class="section-title">Clinical Services</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>My Appointments</h3>
+
+                    <p>
+                        Manage your scheduled appointments,
+                        update attendance, reschedule or
+                        cancel eligible appointments.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('doctor_appointments') }}">
+                        View My Appointments
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Medical Records</h3>
+
+                    <p>
+                        Create and update diagnoses,
+                        symptoms and treatment notes through
+                        your patients' appointments.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('doctor_appointments') }}">
+                        Select Patient Appointment
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Prescriptions</h3>
+
+                    <p>
+                        Create and edit prescriptions
+                        associated with your medical records.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('doctor_appointments') }}">
+                        Select Patient Appointment
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Laboratory Tests</h3>
+
+                    <p>
+                        Order laboratory tests, enter results
+                        and manage result publication.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('doctor_appointments') }}">
+                        Select Patient Appointment
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Patient History</h3>
+
+                    <p>
+                        Access the medical history of patients
+                        who have appointments with you.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('doctor_appointments') }}">
+                        Select Patient
+                    </a>
+
+                </article>
+
+            </div>
+
+
+        <!-- ================= ADMIN ================= -->
+
+        {% elif current_user.role == 'admin' %}
+
+            <section class="welcome">
+
+                <h2>Administrator Dashboard</h2>
+
+                <p>
+                    Welcome, {{ current_user.username }}.
+                    Manage hospital resources, patient records,
+                    doctor accounts and appointments.
+                </p>
+
+            </section>
+
+            <h2 class="section-title">
+                Administration Services
+            </h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>Patient Management</h3>
+
+                    <p>
+                        View and update patient information,
+                        manage patient status and link login
+                        accounts to existing patients.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('admin_patients') }}">
+                        Manage Patients
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Doctor Management</h3>
+
+                    <p>
+                        Register doctors, manage login accounts,
+                        update doctor information and assign
+                        departments.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('admin_doctors') }}">
+                        Manage Doctors
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Departments</h3>
+
+                    <p>
+                        Create and update hospital departments.
+                        Remove departments that have no
+                        assigned doctors.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('admin_departments') }}">
+                        Manage Departments
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Appointments</h3>
+
+                    <p>
+                        View all hospital appointments,
+                        manage attendance and cancel
+                        eligible appointments.
+                    </p>
+
+                    <a class="card-link"
+                       href="{{ url_for('admin_appointments') }}">
+                        Manage Appointments
+                    </a>
+
+                </article>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design & Management
+        <br>
+        Group 4 | Academic Project | 2026
+    </footer>
+
+</body>
+</html>

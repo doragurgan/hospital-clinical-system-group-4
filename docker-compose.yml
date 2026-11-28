@@ -1,0 +1,121 @@
+name: hospital-clinical-system-group-4
+
+services:
+
+  # 1. POSTGRESQL DATABASE
+
+  postgres:
+    image: postgres:17
+    container_name: hospital-postgres-group4
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hospital_db}
+      POSTGRES_USER: ${POSTGRES_USER:-hospital_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HospitalDemoDB2026!}
+
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  # 2. PGADMIN DATABASE MANAGEMENT
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hospital-pgadmin-group4
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@hospitaldemo.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-HospitalDemoAdmin2026!}
+
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  # 3. FLASK WEB APPLICATION
+
+  web:
+    build: ./web
+    container_name: hospital-web-group4
+    restart: unless-stopped
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-hospital_db}
+      POSTGRES_USER: ${POSTGRES_USER:-hospital_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HospitalDemoDB2026!}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-}
+
+    command:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$FLASK_SECRET_KEY" ]; then
+          export FLASK_SECRET_KEY="$$(python -c 'import secrets; print(secrets.token_hex(32))')"
+        fi
+        exec gunicorn --bind 0.0.0.0:5000 app:app
+
+    ports:
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-5001}:5000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  # 4. AUTOMATIC ATTENDANCE WORKER
+
+  attendance-worker:
+    build: ./web
+    container_name: hospital-attendance-worker-group4
+    restart: unless-stopped
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-hospital_db}
+      POSTGRES_USER: ${POSTGRES_USER:-hospital_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HospitalDemoDB2026!}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-}
+
+    command:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$FLASK_SECRET_KEY" ]; then
+          export FLASK_SECRET_KEY="$$(python -c 'import secrets; print(secrets.token_hex(32))')"
+        fi
+        exec python app.py attendance-worker
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+# PERSISTENT DATA STORAGE
+
+volumes:
+  postgres_data:
+  pgadmin_data:

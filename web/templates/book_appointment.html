@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 92%;
+            max-width: 760px;
+            margin: 35px auto;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .information {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .flash-message {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .empty-message {
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            border-radius: 7px;
+            padding: 20px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Patient Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>Book Appointment</h2>
+
+            <p class="subtitle">
+                Select a doctor and choose your preferred
+                appointment date and time.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+
+                    <div class="flash-message" role="alert">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+            <div class="information">
+
+                <strong>Appointment Information</strong>
+
+                <ul>
+
+                    <li>
+                        Only active doctors can be selected.
+                    </li>
+
+                    <li>
+                        Appointments must be scheduled
+                        for a future date and time.
+                    </li>
+
+                    <li>
+                        Each appointment occupies
+                        a 30-minute time slot.
+                    </li>
+
+                    <li>
+                        Patients and doctors cannot have
+                        overlapping appointment slots.
+                    </li>
+
+                    <li>
+                        Previously cancelled time slots
+                        remain unavailable.
+                    </li>
+
+                    <li>
+                        All times are in Turkey local time.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            {% if doctors %}
+
+                <form method="POST"
+                      action="{{ url_for('book_appointment') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <!-- DOCTOR SELECTION -->
+
+                    <div class="form-group">
+
+                        <label for="doctor_id">
+
+                            Select Doctor
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="doctor_id"
+                                name="doctor_id"
+                                required>
+
+                            <option value=""
+                                    disabled
+                                    selected>
+
+                                Choose a doctor
+
+                            </option>
+
+                            {% for doctor in doctors %}
+
+                                <option value="{{ doctor.doctor_id }}">
+
+                                    Dr. {{ doctor.first_name }}
+                                    {{ doctor.last_name }}
+                                    — {{ doctor.department_name }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <p class="help-text">
+                            The department is automatically
+                            determined by the selected doctor.
+                        </p>
+
+                    </div>
+
+
+                    <!-- APPOINTMENT DATE AND TIME -->
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="appointment_date">
+
+                                Appointment Date
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input type="date"
+                                   id="appointment_date"
+                                   name="appointment_date"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="appointment_time">
+
+                                Appointment Time
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select id="appointment_time"
+                                    name="appointment_time"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        selected>
+
+                                    Choose a time
+
+                                </option>
+
+                                {% for hour in range(24) %}
+
+                                    {% for minute in [0, 30] %}
+
+                                        {% set slot = '%02d:%02d'
+                                            | format(hour, minute) %}
+
+                                        <option value="{{ slot }}">
+                                            {{ slot }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                {% endfor %}
+
+                            </select>
+
+                            <p class="help-text">
+                                30-minute appointment intervals.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- APPOINTMENT REASON -->
+
+                    <div class="form-group">
+
+                        <label for="reason">
+                            Reason for Appointment
+                        </label>
+
+                        <textarea id="reason"
+                                  name="reason"
+                                  maxlength="1000"
+                                  placeholder="Briefly describe the reason for your appointment."></textarea>
+
+                        <p class="help-text">
+                            Providing a reason is optional.
+                        </p>
+
+                    </div>
+
+                    <p class="help-text">
+                        Fields marked with an asterisk (*) are required.
+                        Time-slot availability is checked when
+                        the appointment is submitted.
+                    </p>
+
+                    <div class="form-actions">
+
+                        <a class="button secondary-button"
+                           href="{{ url_for('patient_appointments') }}">
+
+                            Back to My Appointments
+
+                        </a>
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            Confirm Appointment
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    No active doctors are currently available
+                    for appointment booking.
+
+                </div>
+
+                <a class="button secondary-button"
+                   href="{{ url_for('patient_appointments') }}">
+
+                    Back to My Appointments
+
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+    </footer>
+
+</body>
+</html>

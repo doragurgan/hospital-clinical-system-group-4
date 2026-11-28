@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            border-top: 5px solid #1763a6;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .hospital-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 18px;
+            background: #1763a6;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1763a6;
+            text-align: center;
+            font-size: 27px;
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #1763a6;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            margin: 28px 0 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .information {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .flash-message {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: #1763a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 28px;
+        }
+
+        .submit-button:hover {
+            background: #124f85;
+        }
+
+        .login-link {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        a {
+            color: #1763a6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="hospital-icon" aria-hidden="true">
+            +
+        </div>
+
+        <h1>Patient Registration</h1>
+
+        <p class="subtitle">
+            Create your patient account to book appointments
+            and access your medical information.
+        </p>
+
+        <div class="information">
+
+            <strong>Already registered with the hospital?</strong>
+
+            <br>
+
+            If you already have a patient record but do not
+            have a login account, please contact the hospital
+            administrator. Do not create a duplicate patient
+            record.
+
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('register') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h2>Personal Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="first_name">
+                        First Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="first_name"
+                           name="first_name"
+                           maxlength="50"
+                           autocomplete="given-name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="last_name">
+                        Last Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="last_name"
+                           name="last_name"
+                           maxlength="50"
+                           autocomplete="family-name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="date_of_birth">
+                        Date of Birth
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="date"
+                           id="date_of_birth"
+                           name="date_of_birth"
+                           autocomplete="bday"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="gender">
+                        Gender
+                    </label>
+
+                    <select id="gender" name="gender">
+
+                        <option value="">
+                            Prefer not to say
+                        </option>
+
+                        <option value="male">Male</option>
+
+                        <option value="female">Female</option>
+
+                        <option value="other">Other</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <h2>Contact Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           maxlength="20"
+                           autocomplete="tel"
+                           placeholder="+90 5XX XXX XX XX">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           maxlength="100"
+                           autocomplete="email"
+                           placeholder="example@email.com">
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="address">Address</label>
+
+                    <textarea id="address"
+                              name="address"
+                              maxlength="1000"
+                              autocomplete="street-address"
+                              placeholder="Enter your address"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <h2>Account Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="username">
+                        Username
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           maxlength="50"
+                           autocomplete="username"
+                           required>
+
+                    <span class="help-text">
+                        Choose a unique username for your account.
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           minlength="12"
+                           maxlength="72"
+                           autocomplete="new-password"
+                           required>
+
+                    <span class="help-text">
+                        Use at least 12 characters.
+                        Maximum length: 72 UTF-8 bytes.
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           minlength="12"
+                           maxlength="72"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+            </div>
+
+            <p class="help-text">
+                Fields marked with an asterisk (*) are required.
+            </p>
+
+            <button type="submit" class="submit-button">
+                Create Patient Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Sign In
+            </a>
+
+        </div>
+
+        <footer>
+            Hospital Clinical Information System
+            <br>
+            CMPE 341 — Database Design & Management
+            <br>
+            Group 4 | Academic Project | 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>

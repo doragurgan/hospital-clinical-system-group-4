@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Management | Hospital Clinical Information System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+        }
+
+        header {
+            background: #1763a6;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid white;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            width: 96%;
+            max-width: 1550px;
+            margin: 30px auto;
+        }
+
+        .page-heading,
+        .section {
+            background: white;
+            padding: 26px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-heading {
+            border-left: 5px solid #1763a6;
+        }
+
+        h2 {
+            color: #1763a6;
+            font-size: 26px;
+            margin: 0 0 12px;
+        }
+
+        h3 {
+            color: #1763a6;
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-top: 4px solid #1763a6;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .summary-number {
+            color: #1763a6;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .information,
+        .flash-message {
+            background: #eef6ff;
+            border: 1px solid #b9d7f5;
+            color: #174d80;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .information ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fafcfe;
+            font-family: inherit;
+            font-size: 14px;
+            color: #243447;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #1763a6;
+            border-color: #1763a6;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .help-text,
+        .muted {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #1763a6;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #124f85;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #243447;
+        }
+
+        .secondary-button:hover {
+            background: #cbd5e1;
+        }
+
+        .success-button {
+            background: #15803d;
+            color: white;
+        }
+
+        .success-button:hover {
+            background: #166534;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .danger-button:hover {
+            background: #991b1b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .no-account {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #1763a6;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef6ff;
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 165px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .account-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+        }
+
+        details {
+            width: 100%;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1763a6;
+            margin-bottom: 10px;
+        }
+
+        .danger-summary {
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            padding: 25px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .section,
+            .page-heading {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <h1>Hospital Clinical Information System</h1>
+            <p>Administrator Portal | {{ current_user.username }}</p>
+        </div>
+
+        <a class="back-link"
+           href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h2>Doctor Management</h2>
+
+            <p class="subtitle">
+                Register doctors, manage doctor information,
+                assign departments and administer doctor
+                login accounts.
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+
+                <div class="flash-message" role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- DOCTOR SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>Total Doctors</h3>
+
+                <div class="summary-number">
+                    {{ doctors | length }}
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Active Doctors</h3>
+
+                <div class="summary-number">
+                    {{ doctors
+                       | selectattr('is_active')
+                       | list
+                       | length }}
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Inactive Doctors</h3>
+
+                <div class="summary-number">
+                    {{ doctors
+                       | rejectattr('is_active')
+                       | list
+                       | length }}
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h3>Doctors Without Accounts</h3>
+
+                <div class="summary-number">
+                    {{ doctors
+                       | rejectattr('user_id')
+                       | list
+                       | length }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOCTOR MANAGEMENT POLICIES -->
+
+        <div class="information">
+
+            <strong>Doctor Management Policies</strong>
+
+            <ul>
+
+                <li>
+                    Only administrators can register doctors
+                    and create doctor login accounts.
+                </li>
+
+                <li>
+                    Every doctor must be assigned to
+                    an existing hospital department.
+                </li>
+
+                <li>
+                    Doctors with future scheduled appointments
+                    cannot be deactivated.
+                </li>
+
+                <li>
+                    Inactive doctors cannot receive
+                    new appointments.
+                </li>
+
+                <li>
+                    Deactivating a doctor also disables
+                    the associated login account.
+                </li>
+
+                <li>
+                    Department transfers do not change
+                    the department information preserved
+                    in existing appointments.
+                </li>
+
+                <li>
+                    Doctor records and historical clinical
+                    information are preserved.
+                </li>
+
+                <li>
+                    Administrators cannot modify clinical
+                    diagnoses, prescriptions or laboratory results.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- CREATE OR EDIT DOCTOR -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h3>
+
+                    {% if edit_doctor %}
+
+                        Edit Doctor #{{ edit_doctor.doctor_id }}
+                        — Dr. {{ edit_doctor.first_name }}
+                        {{ edit_doctor.last_name }}
+
+                    {% else %}
+
+                        Register New Doctor
+
+                    {% endif %}
+
+                </h3>
+
+                {% if edit_doctor %}
+
+                    <a class="button secondary-button"
+                       href="{{ url_for('admin_doctors') }}">
+                        Register Another Doctor
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            {% if departments %}
+
+                <form method="POST"
+                      action="{{ url_for('admin_doctors') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <input type="hidden"
+                           name="action"
+                           value="{{ 'update' if edit_doctor else 'create' }}">
+
+                    {% if edit_doctor %}
+
+                        <input type="hidden"
+                               name="doctor_id"
+                               value="{{ edit_doctor.doctor_id }}">
+
+                    {% endif %}
+
+                    <div class="form-grid">
+
+
+                        <!-- FIRST NAME -->
+
+                        <div class="form-group">
+
+                            <label for="first_name">
+                                First Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="first_name"
+                                   name="first_name"
+                                   maxlength="50"
+                                   value="{{ edit_doctor.first_name if edit_doctor else '' }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- LAST NAME -->
+
+                        <div class="form-group">
+
+                            <label for="last_name">
+                                Last Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="last_name"
+                                   name="last_name"
+                                   maxlength="50"
+                                   value="{{ edit_doctor.last_name if edit_doctor else '' }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="form-group">
+
+                            <label for="department_id">
+                                Department
+                                <span class="required">*</span>
+                            </label>
+
+                            <select id="department_id"
+                                    name="department_id"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        {% if not edit_doctor %}
+                                            selected
+                                        {% endif %}>
+                                    Select a department
+                                </option>
+
+                                {% for department in departments %}
+
+                                    <option
+                                        value="{{ department.department_id }}"
+                                        {% if edit_doctor and edit_doctor.department_id == department.department_id %}
+                                            selected
+                                        {% endif %}>
+
+                                        {{ department.department_name }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SPECIALIZATION -->
+
+                        <div class="form-group">
+
+                            <label for="specialization">
+                                Specialization
+                                <span class="required">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="specialization"
+                                   name="specialization"
+                                   maxlength="100"
+                                   value="{{ edit_doctor.specialization if edit_doctor else '' }}"
+                                   placeholder="Enter medical specialization"
+                                   required>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                                <span class="required">*</span>
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   maxlength="100"
+                                   value="{{ (edit_doctor.email or '') if edit_doctor else '' }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   maxlength="20"
+                                   value="{{ (edit_doctor.phone or '') if edit_doctor else '' }}">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NEW DOCTOR LOGIN ACCOUNT -->
+
+                    {% if not edit_doctor %}
+
+                        <h3>Doctor Login Account</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="username">
+                                    Username
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="text"
+                                       id="username"
+                                       name="username"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="password">
+                                    Password
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       minlength="12"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <p class="help-text">
+                                    At least 12 characters and
+                                    no more than 72 UTF-8 bytes.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="information">
+                            The doctor record and login account
+                            will be created together. The password
+                            will be stored as a secure hash.
+                        </div>
+
+                    {% else %}
+
+                        <div class="information">
+                            Updating doctor information does
+                            not delete existing appointments,
+                            medical records or prescriptions.
+                            Existing appointment department
+                            snapshots will remain unchanged.
+                        </div>
+
+                    {% endif %}
+
+                    <p class="help-text">
+                        Fields marked with an asterisk (*)
+                        are required.
+                    </p>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="button primary-button">
+
+                            {% if edit_doctor %}
+
+                                Save Doctor Information
+
+                            {% else %}
+
+                                Register Doctor and Create Account
+
+                            {% endif %}
+
+                        </button>
+
+                        {% if edit_doctor %}
+
+                            <a class="button secondary-button"
+                               href="{{ url_for('admin_doctors') }}">
+                                Cancel Editing
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="warning">
+                    A hospital department must be created
+                    before a doctor can be registered.
+                </div>
+
+                <a class="button primary-button"
+                   href="{{ url_for('admin_departments') }}">
+                    Manage Departments
+                </a>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- EXISTING DOCTOR ACCOUNT MANAGEMENT -->
+
+        {% if edit_doctor %}
+
+            <section class="section">
+
+                <h3>Doctor Account Management</h3>
+
+                {% if edit_doctor.user_id %}
+
+                    <div class="account-box">
+
+                        <p>
+
+                            <strong>Username:</strong>
+
+                            {{ edit_doctor.username }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Doctor Status:</strong>
+
+                            {% if edit_doctor.is_active %}
+
+                                <span class="badge active">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Login Account Status:</strong>
+
+                            {% if edit_doctor.account_active %}
+
+                                <span class="badge active">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESET PASSWORD -->
+
+                    <div class="account-box">
+
+                        <h3>Reset Doctor Password</h3>
+
+                        <form method="POST"
+                              action="{{ url_for('admin_doctors') }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token }}">
+
+                            <input type="hidden"
+                                   name="action"
+                                   value="reset_password">
+
+                            <input type="hidden"
+                                   name="doctor_id"
+                                   value="{{ edit_doctor.doctor_id }}">
+
+                            <div class="form-group">
+
+                                <label for="new_password">
+                                    New Password
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="password"
+                                       id="new_password"
+                                       name="password"
+                                       minlength="12"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <p class="help-text">
+                                    At least 12 characters and
+                                    no more than 72 UTF-8 bytes.
+                                </p>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button primary-button">
+                                Reset Password
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ACTIVATE OR DEACTIVATE LOGIN ACCOUNT -->
+
+                    <div class="account-box">
+
+                        <h3>Login Account Status</h3>
+
+                        <p class="subtitle">
+                            Disabling the login account does not
+                            delete the doctor record or cancel
+                            existing appointments.
+                        </p>
+
+                        {% if edit_doctor.account_active
+                              or edit_doctor.is_active %}
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_doctors') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token }}">
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="toggle_account">
+
+                                <input type="hidden"
+                                       name="doctor_id"
+                                       value="{{ edit_doctor.doctor_id }}">
+
+                                {% if edit_doctor.account_active %}
+
+                                    <details>
+
+                                        <summary class="danger-summary">
+                                            Deactivate Login Account
+                                        </summary>
+
+                                        <p class="muted">
+                                            The doctor will lose
+                                            access to the application.
+                                        </p>
+
+                                        <button type="submit"
+                                                class="button danger-button">
+                                            Confirm Account Deactivation
+                                        </button>
+
+                                    </details>
+
+                                {% else %}
+
+                                    <button type="submit"
+                                            class="button success-button">
+                                        Reactivate Login Account
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        {% else %}
+
+                            <div class="warning">
+                                The doctor record must be active
+                                before the login account can
+                                be activated.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+
+                    <!-- CREATE ACCOUNT FOR EXISTING DOCTOR -->
+
+                    <div class="warning">
+                        This doctor does not have a login account.
+                        Create an account using the form below.
+                        Accounts created for inactive doctors
+                        will remain inactive.
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('admin_doctors') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <input type="hidden"
+                               name="action"
+                               value="create_account">
+
+                        <input type="hidden"
+                               name="doctor_id"
+                               value="{{ edit_doctor.doctor_id }}">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="account_username">
+                                    Username
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="text"
+                                       id="account_username"
+                                       name="username"
+                                       maxlength="50"
+                                       autocomplete="off"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="account_password">
+                                    Password
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input type="password"
+                                       id="account_password"
+                                       name="password"
+                                       minlength="12"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="button success-button">
+                            Create Doctor Account
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- REGISTERED DOCTORS -->
+
+        <section class="section">
+
+            <h3>
+                Registered Doctors
+                ({{ doctors | length }})
+            </h3>
+
+            {% if doctors %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Doctor ID</th>
+                                <th>Full Name</th>
+                                <th>Department</th>
+                                <th>Specialization</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Doctor Status</th>
+                                <th>Login Account</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for doctor in doctors %}
+
+                                <tr>
+
+                                    <td>
+                                        #{{ doctor.doctor_id }}
+                                    </td>
+
+                                    <td>
+
+                                        <strong>
+                                            Dr. {{ doctor.first_name }}
+                                            {{ doctor.last_name }}
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+                                        {{ doctor.department_name }}
+                                    </td>
+
+                                    <td>
+                                        {{ doctor.specialization }}
+                                    </td>
+
+                                    <td>
+                                        {{ doctor.email or '—' }}
+                                    </td>
+
+                                    <td>
+                                        {{ doctor.phone or '—' }}
+                                    </td>
+
+
+                                    <!-- DOCTOR STATUS -->
+
+                                    <td>
+
+                                        {% if doctor.is_active %}
+
+                                            <span class="badge active">
+                                                Active
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge inactive">
+                                                Inactive
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- LOGIN ACCOUNT STATUS -->
+
+                                    <td>
+
+                                        {% if doctor.user_id %}
+
+                                            <strong>
+                                                {{ doctor.username }}
+                                            </strong>
+
+                                            <br>
+
+                                            {% if doctor.account_active %}
+
+                                                <span class="badge active">
+                                                    Active Account
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge inactive">
+                                                    Inactive Account
+                                                </span>
+
+                                            {% endif %}
+
+                                        {% else %}
+
+                                            <span class="badge no-account">
+                                                No Account
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- DOCTOR ACTIONS -->
+
+                                    <td>
+
+                                        <div class="action-group">
+
+                                            <a class="button primary-button"
+                                               href="{{ url_for(
+                                                   'admin_doctors',
+                                                   edit=doctor.doctor_id
+                                               ) }}">
+                                                Edit Doctor
+                                            </a>
+
+                                            <a class="button secondary-button"
+                                               href="{{ url_for(
+                                                   'admin_doctors',
+                                                   edit=doctor.doctor_id
+                                               ) }}">
+
+                                                {% if doctor.user_id %}
+
+                                                    Manage Account
+
+                                                {% else %}
+
+                                                    Create Account
+
+                                                {% endif %}
+
+                                            </a>
+
+
+                                            <!-- DEACTIVATE DOCTOR -->
+
+                                            {% if doctor.is_active %}
+
+                                                <details>
+
+                                                    <summary class="danger-summary">
+                                                        Deactivate Doctor
+                                                    </summary>
+
+                                                    <p class="muted">
+                                                        Future scheduled
+                                                        appointments must
+                                                        be resolved first.
+                                                        The login account
+                                                        will also be disabled.
+                                                        Clinical history
+                                                        will be preserved.
+                                                    </p>
+
+                                                    <form method="POST"
+                                                          action="{{ url_for(
+                                                              'admin_doctors'
+                                                          ) }}">
+
+                                                        <input type="hidden"
+                                                               name="csrf_token"
+                                                               value="{{ csrf_token }}">
+
+                                                        <input type="hidden"
+                                                               name="action"
+                                                               value="toggle_status">
+
+                                                        <input type="hidden"
+                                                               name="doctor_id"
+                                                               value="{{ doctor.doctor_id }}">
+
+                                                        <button type="submit"
+                                                                class="button danger-button">
+                                                            Confirm Deactivation
+                                                        </button>
+
+                                                    </form>
+
+                                                </details>
+
+
+                                            <!-- REACTIVATE DOCTOR -->
+
+                                            {% else %}
+
+                                                <form method="POST"
+                                                      action="{{ url_for(
+                                                          'admin_doctors'
+                                                      ) }}">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token }}">
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="toggle_status">
+
+                                                    <input type="hidden"
+                                                           name="doctor_id"
+                                                           value="{{ doctor.doctor_id }}">
+
+                                                    <p class="muted">
+                                                        Reactivating the doctor
+                                                        also enables the linked
+                                                        account, if one exists.
+                                                    </p>
+
+                                                    <button type="submit"
+                                                            class="button success-button">
+                                                        Reactivate Doctor
+                                                    </button>
+
+                                                </form>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No registered doctors found.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="form-actions">
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_departments') }}">
+                Manage Departments
+            </a>
+
+            <a class="button primary-button"
+               href="{{ url_for('admin_appointments') }}">
+                Manage Appointments
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Hospital Clinical Information System
+        <br>
+        CMPE 341 — Database Design &amp; Management
+        <br>
+        Group 4 | Academic Project | 2026
+    </footer>
+
+</body>
+</html>

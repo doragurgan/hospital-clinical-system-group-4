@@ -1,0 +1,43 @@
+# Environment and confidential information
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache and test files
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# macOS
+.DS_Store
+._*
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Database backups
+*.dump
+*.backup
+
+# Docker local data
+postgres_data/
+pgadmin_data/
+
+# Temporary files
+*.tmp
+*.swp
