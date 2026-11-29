@@ -388,3 +388,45 @@ The default demo credentials must not be used in a production environment.
 - Project: Hospital Clinical Information System
 - Group: 4
 - Year: 2026
+
+## 20. Cloud Deployment
+
+The application has been successfully deployed on an Amazon
+Web Services (AWS) EC2 Linux virtual machine.
+
+### Deployment Configuration
+
+- Cloud Provider: Amazon Web Services (AWS)
+- Service: Amazon EC2
+- Operating System: Ubuntu 26.04.1 LTS
+- Instance Type: t3.small
+- CPU: 2 vCPUs
+- Memory: 2 GiB
+- Storage: 20 GiB
+- Reverse Proxy: Nginx
+- HTTPS Certificate: Let's Encrypt
+- Automatic Certificate Renewal: Certbot
+
+### Deployment Security
+
+- HTTPS encryption with automatic HTTP redirection.
+- Restricted SSH access.
+- PostgreSQL and pgAdmin are not publicly accessible.
+- Secure environment variables.
+- Separate passwords for deployed user accounts.
+- Role-based authentication and authorization.
+
+### Deployment Verification
+
+- All four Docker containers are running.
+- Database health check passed.
+- Public HTTPS access was successfully tested.
+- Administrator, Doctor and Patient login tests passed.
+- Automatic certificate renewal simulation passed.
+
+The public deployment address is provided in the project
+report. The demo credentials documented in this README
+are intended for local installations only.
+
+This application is an academic prototype and must not
+be used to store real patient information.
